@@ -42,7 +42,7 @@ To create an agent that allows users to describe a website in plain language (e.
 ## 📁 Wiki Structure
 
 - [Home](./Home) – You're here!
-- [Day-1-Local-MVP](./Day-1-Local-MVP) – Rule-based agent with prompt parsing
+- [Day-1-Local-MVP](./DAY-1-Local-set-up)) – Rule-based agent with prompt parsing
 - [TLDR](./TLDR) – Fast, technical summary of current status
 - [Dev Setup](./Dev-Setup) – Local environment + Docker instructions
 - [Day-2-Blog-Backend](./Day-2-Blog-Backend) *(coming soon)*
