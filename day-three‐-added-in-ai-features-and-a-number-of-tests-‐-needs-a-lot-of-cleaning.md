@@ -1,119 +1,77 @@
-# 🧠 AI One-Pager Generator — Project Wiki
+# 🧠 AI Website Builder – Project Roadmap
 
-## 📌 Overview
+## ✅ Completed Phases
 
-This project is an AI-powered one-pager generator that:
+### **Day 1: Local MVP Setup**
 
-* Takes a natural-language prompt
-* Infers layout structure
-* Applies Tailwind CSS styling
-* Outputs a fully styled HTML file
+* Set up Python backend and virtual environment
+* Created basic project structure
+* Verified prompt-to-HTML generation locally
 
-It supports:
+### **Day 2: Prompt-to-HTML Flow**
 
-* Local development with Makefile
-* File-based prompts (`prompt.txt`)
-* Flask-based interactive UI
-* Docker-based static and web previews
-* Live reload using a file watcher
+* Integrated HTML generation from user prompts
+* Rendered website output in browser
+* Confirmed support for sectioned layouts (hero, about, CTA, etc.)
 
----
+### **Day 3: Flask Interactive Mode**
 
-## ✅ Features Completed
-
-### 🔁 Prompt-to-HTML Engine
-
-* Accepts prompt from CLI or file
-* Infers layout structure (e.g., `hero`, `grid-3`)
-* Applies Tailwind utility classes using BeautifulSoup
-
-### 📅 Day 3 Achievements (Today)
-
-* Implemented `generate-from-file` workflow using `prompt.txt`
-* Verified prompt flow using CLI and Makefile
-* Fixed `main.py` to use the actual prompt content in HTML output
-* Set correct output path to `frontend/output.html`
-* Added `print()` debug line to trace prompt usage
-* Confirmed `output.html` updates after each generation
-
-### 📄 File-Based Prompt Flow
-
-* `prompt.txt` input
-* `make generate-from-file` target
-* Output: `frontend/output.html`
-
-### 🌐 Flask UI (Interactive Prompt Submission)
-
-* Form served at `/`
-* Outputs to `frontend/output.html`
-* Preview at `/preview`
-* Fully containerized with Docker Compose
-
-### 🐳 Docker Setup
-
-* `Dockerfile.web` — Flask app on port 5000
-* `docker-compose.web.yml` — runs interactive UI
-* Volume mount: `./frontend:/app/frontend`
-
-### ⚙️ Dev Tooling
-
-* `Makefile` includes:
-
-  * `generate-page`
-  * `generate-from-file`
-  * `serve-frontend`
-  * `watch` (live rebuild from `prompt.txt`)
+* Built `/generate` route to handle prompt input
+* Added dynamic input from frontend → backend → rendered site
+* Clean Flask-Docker setup for local development
 
 ---
 
-## 🗂️ Folder Structure
+## 🚧 Day 4: Editing & Live Preview (In Progress)
 
-```
-project-root/
-├── app.py                  # Flask UI (root-level)
-├── prompt.txt              # Used in file-based generation
-├── frontend/output.html    # Final rendered one-pager
-├── backend/
-│   ├── main.py             # Orchestrates layout, styling, output
-│   ├── layout_engine.py    # Infers layout tokens from prompt
-│   ├── style_engine.py     # Applies Tailwind classes
-├── Dockerfile.web          # Flask-based container
-├── docker-compose.web.yml # Docker Compose for Flask app
-├── Makefile                # Dev workflows
-```
+**Goals:**
+
+* Implement content block editing (Editor.js, TipTap, or Quill)
+* Add live preview pane (HTML updates in real time)
+* Enable edit/view mode toggle
+* Begin syncing frontend edits with backend structure
 
 ---
 
-## 🧪 Test Checklist
+## 📅 Upcoming Phases
 
-### Local:
+### **Day 5: State Management**
 
-```bash
-make generate-from-file
-make serve-frontend
-make preview-page
-```
+* Enable undo, redo, and history tracking
+* Draft/version save and restore
+* Store edits in JSON or Markdown structure
 
-### Flask UI:
+### **Day 6: Asset Support**
 
-```bash
-docker-compose -f docker-compose.web.yml up --build
-# Visit http://localhost:5000
-```
+* Add support for images, banners, icons (from prompt or upload)
+* Auto-generate `alt` text
+* Differentiate image types (e.g., hero vs. inline)
 
-### Manual:
+### **Day 7: Export & Download**
 
-```bash
-echo "hero with 2 cards and a CTA" > prompt.txt
-./venv/bin/python -m backend.main "$(cat prompt.txt)"
-```
+* Save output as `.html`, `.pdf`, `.docx`
+* Package and download full webpage as a `.zip`
+
+### **Day 8: Theme & Styling System**
+
+* Switchable themes (e.g., minimal, bold, modern)
+* Inject CSS classes into generated HTML
+* Support user-defined styles via prompt
+
+### **Day 9–10: Agent Layer (Optional, Advanced)**
+
+* Add autonomous agent to:
+
+  * Refine unclear prompts
+  * Propose layout/content changes
+  * Learn and adapt from user edits
 
 ---
 
-## 📌 Next Ideas
+## 📌 Estimated Time Remaining
 
-* Theming engine (e.g., `theme: dark`, `theme: pastel`)
-* Section recognition: testimonials, features, pricing
-* Save multiple versions under `/output/{slug}.html`
-* Auto-generate meta tags & Open Graph tags
-* Export to Markdown, DOCX, or PDF
+**\~5 to 7 focused working days**, depending on optional features (agent, export formats, multi-theme support).
+
+---
+
+Let me know if you’d like a version formatted for Notion, Confluence, or GitHub wiki.
